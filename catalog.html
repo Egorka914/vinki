@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Каталог траурных венков из живых и искусственных цветов | Венки Памяти</title>
+  <meta name="description" content="Сравните траурные венки высотой от 100 до 130 см. Выберите композицию из живых или искусственных цветов по оттенку, размеру и составу.">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="filters.css">
+  <script src="cities.js" defer></script>
+  <script src="app.js" defer></script>
+  <script src="filters.js" defer></script>
+</head>
+<body>
+  <header id="header"></header>
+  <main class="wrap collection">
+    <nav class="crumbs" aria-label="Хлебные крошки">
+      <a href="index.html">Главная</a>
+      <span aria-current="page">Каталог</span>
+    </nav>
+    <h1>Каталог траурных венков</h1>
+    <p class="catalog-intro">Выберите венок из живых или искусственных цветов и отправьте заказ на согласование. Стоимость и наличие уточняются.</p>
+    <form class="catalog-filters" id="filters" role="search" aria-label="Подбор венков" hidden>
+      <label class="catalog-search">Поиск по каталогу
+        <input id="search" type="search" placeholder="Например, розы" autocomplete="off">
+      </label>
+      <label>Материал
+        <select id="material">
+          <option value="">Все цветы</option>
+          <option value="fresh">Живые цветы</option>
+          <option value="artificial">Искусственные цветы</option>
+        </select>
+      </label>
+      <label>Высота
+        <select id="height">
+          <option value="">Любая</option>
+          <option>100 см</option>
+          <option>110 см</option>
+          <option>120 см</option>
+          <option>130 см</option>
+        </select>
+      </label>
+      <label>Цвет
+        <select id="color">
+          <option value="">Все оттенки</option>
+          <option value="white">Белый</option>
+          <option value="cream">Кремовый</option>
+          <option value="burgundy">Бордовый</option>
+        </select>
+      </label>
+      <div class="catalog-tools">
+        <p id="count" role="status"></p>
+        <button type="reset">Сбросить фильтры</button>
+      </div>
+    </form>
+    <div class="catalog-grid" id="products" itemscope itemtype="https://schema.org/ItemList">
+      <article class="card" data-color="white" data-category="fresh" itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
+        <meta itemprop="position" content="1">
+        <div class="card-media" role="img" aria-label="Траурный венок «Белые розы и хризантемы»" style="background-position: 0% 0%"></div>
+        <div class="card-body">
+          <h2 itemprop="name">Белые розы и хризантемы</h2>
+          <div class="card-meta">
+            <span class="height">110 см</span>
+            <span>Живые цветы</span>
+          </div>
+          <p itemprop="description">Белые цветы и тёмная зелень.</p>
+          <button class="btn" type="button" hidden data-add="1">В корзину</button>
+        </div>
+      </article>
+      <article class="card" data-color="white" data-category="fresh" itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
+        <meta itemprop="position" content="2">
+        <div class="card-media" role="img" aria-label="Траурный венок «Лилии и эвкалипт»" style="background-position: 50% 0%"></div>
+        <div class="card-body">
+          <h2 itemprop="name">Лилии и эвкалипт</h2>
+          <div class="card-meta">
+            <span class="height">130 см</span>
+            <span>Живые цветы</span>
+          </div>
+          <p itemprop="description">Светлые лилии и серебристые листья.</p>
+          <button class="btn" type="button" hidden data-add="2">В корзину</button>
+        </div>
+      </article>
+      <article class="card" data-color="burgundy" data-category="fresh" itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
+        <meta itemprop="position" content="3">
+        <div class="card-media" role="img" aria-label="Траурный венок «Бордовые гвоздики»" style="background-position: 100% 0%"></div>
+        <div class="card-body">
+          <h2 itemprop="name">Бордовые гвоздики</h2>
+          <div class="card-meta">
+            <span class="height">120 см</span>
+            <span>Живые цветы</span>
+          </div>
+          <p itemprop="description">Гвоздики на овальной основе из зелени.</p>
+          <button class="btn" type="button" hidden data-add="3">В корзину</button>
+        </div>
+      </article>
+      <article class="card" data-color="cream" data-category="fresh" itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
+        <meta itemprop="position" content="4">
+        <div class="card-media" role="img" aria-label="Траурный венок «Розы и кремовые хризантемы»" style="background-position: 0% 100%"></div>
+        <div class="card-body">
+          <h2 itemprop="name">Розы и кремовые хризантемы</h2>
+          <div class="card-meta">
+            <span class="height">100 см</span>
+            <span>Живые цветы</span>
+          </div>
+          <p itemprop="description">Круглая композиция в мягких тонах.</p>
+          <button class="btn" type="button" hidden data-add="4">В корзину</button>
+        </div>
+      </article>
+      <article class="card" data-color="white" data-category="artificial" itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
+        <meta itemprop="position" content="5">
+        <div class="card-media" role="img" aria-label="Траурный венок «Классический светлый»" style="background-position: 50% 100%"></div>
+        <div class="card-body">
+          <h2 itemprop="name">Классический светлый</h2>
+          <div class="card-meta">
+            <span class="height">100 см</span>
+            <span>Искусственные цветы</span>
+          </div>
+          <p itemprop="description">Белые цветы на тёмно-зелёной основе.</p>
+          <button class="btn" type="button" hidden data-add="5">В корзину</button>
+        </div>
+      </article>
+      <article class="card" data-color="burgundy cream" data-category="artificial" itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
+        <meta itemprop="position" content="6">
+        <div class="card-media" role="img" aria-label="Траурный венок «Бордовый с кремовым»" style="background-position: 100% 100%"></div>
+        <div class="card-body">
+          <h2 itemprop="name">Бордовый с кремовым</h2>
+          <div class="card-meta">
+            <span class="height">120 см</span>
+            <span>Искусственные цветы</span>
+          </div>
+          <p itemprop="description">Контрастная овальная композиция.</p>
+          <button class="btn" type="button" hidden data-add="6">В корзину</button>
+        </div>
+      </article>
+    </div>
+  </main>
+  <footer id="footer"></footer>
+</body>
+</html>
