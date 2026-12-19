@@ -129,7 +129,7 @@ if (header) {
         <a href="${prefix}#delivery">Как выбрать</a>
         <button class="link" type="button" data-contact>Контакты</button>
       </nav>
-      <select id="city" aria-label="Город доставки"></select>
+      <select id="city" class="form-select" aria-label="Город доставки"></select>
       <button id="basket" class="btn" type="button">
         Корзина <span id="amount" aria-live="polite">0</span>
       </button>
@@ -143,9 +143,23 @@ const footer = find('#footer');
 if (footer) {
   footer.innerHTML = `
     <div class="wrap shop-footer">
-      <div><a class="brand" href="index.html">Венки Памяти</a><p>© 2026 Венки Памяти</p></div>
-      <div><strong>Покупателям</strong><a href="catalog.html">Каталог</a><a href="index.html#delivery">Как выбрать</a><a href="index.html#questions">Оплата и доставка</a></div>
-      <div><strong>Магазин</strong><button class="link" data-contact>Контакты и реквизиты</button><a href="privacy.html">Персональные данные</a><a href="terms.html">Условия использования</a><button class="link" id="settings">Настройки cookie</button></div>
+      <div>
+        <a class="brand" href="index.html">Венки Памяти</a>
+        <p class="mb-0">© 2026 Венки Памяти</p>
+      </div>
+      <div>
+        <strong>Покупателям</strong>
+        <a href="catalog.html">Каталог</a>
+        <a href="index.html#delivery">Как выбрать</a>
+        <a href="index.html#questions">Оплата и доставка</a>
+      </div>
+      <div>
+        <strong>Магазин</strong>
+        <button class="link text-start" type="button" data-contact>Контакты и реквизиты</button>
+        <a href="privacy.html">Персональные данные</a>
+        <a href="terms.html">Условия использования</a>
+        <button class="link text-start" id="settings" type="button">Настройки cookie</button>
+      </div>
       <a href="#header">Наверх ↑</a>
     </div>`;
 }
@@ -220,28 +234,28 @@ document.body.insertAdjacentHTML('beforeend', `
       <fieldset>
         <legend>Оформление заказа</legend>
         <label>ФИО
-          <input name="name" autocomplete="name" required maxlength="120" placeholder="Фамилия, имя, отчество">
+          <input class="form-control" name="name" autocomplete="name" required maxlength="120" placeholder="Фамилия, имя, отчество">
         </label>
         <label>Номер телефона
-          <input name="phone" type="tel" autocomplete="tel" required maxlength="32" placeholder="+7 (___) ___-__-__">
+          <input class="form-control" name="phone" type="tel" autocomplete="tel" required maxlength="32" placeholder="+7 (___) ___-__-__">
         </label>
         <label>Почта (необязательно)
-          <input name="email" type="email" autocomplete="email" maxlength="254">
+          <input class="form-control" name="email" type="email" autocomplete="email" maxlength="254">
         </label>
         <label>Город доставки
-          <select name="city" id="orderCity" required></select>
+          <select class="form-select" name="city" id="orderCity" required></select>
         </label>
         <label>Адрес доставки
-          <input name="address" required minlength="3" maxlength="300" autocomplete="street-address" placeholder="Улица, дом, зал">
+          <input class="form-control" name="address" required minlength="3" maxlength="300" autocomplete="street-address" placeholder="Улица, дом, зал">
         </label>
         <label>Надпись на траурной ленте (необязательно)
-          <textarea rows="2" name="ribbon" maxlength="180" placeholder="Например: «Светлая память» от семьи"></textarea>
+          <textarea class="form-control" rows="2" name="ribbon" maxlength="180" placeholder="Например: «Светлая память» от семьи"></textarea>
         </label>
         <label>Пожелания и детали (необязательно)
-          <textarea rows="3" name="note" maxlength="500" placeholder="Время церемонии, зал, ориентиры, особые просьбы"></textarea>
+          <textarea class="form-control" rows="3" name="note" maxlength="500" placeholder="Время церемонии, зал, ориентиры, особые просьбы"></textarea>
         </label>
         <label>Как с вами связаться?
-          <select name="contactMethod" required>
+          <select class="form-select" name="contactMethod" required>
             <option value="">Выберите способ связи</option>
             <option>Звонок</option><option>СМС</option><option>Telegram</option><option>WhatsApp</option>
             <option>MAX</option><option>VK Мессенджер</option><option>Viber</option><option>Signal</option>
@@ -249,7 +263,7 @@ document.body.insertAdjacentHTML('beforeend', `
           </select>
         </label>
         <label hidden id="messengerLabel">Название или ник в мессенджере
-          <input name="messenger" maxlength="100" placeholder="Ник, ссылка или номер">
+          <input class="form-control" name="messenger" maxlength="100" placeholder="Ник, ссылка или номер">
         </label>
         <label class="agree">
           <input type="checkbox" name="consent" required>
