@@ -4,92 +4,153 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Как выбрать и купить венки на похороны | Венки Памяти</title>
-  <meta name="description" content="Каталог траурных венков из живых и искусственных цветов высотой от 100 до 130 см. Сравните композиции и узнайте, как подобрать надпись на траурную ленту.">
+  <meta name="description" content="Каталог траурных венков из живых и искусственных цветов высотой от 90 до 180 см. Сравните композиции и узнайте, как подобрать надпись на траурную ленту.">
+  <meta name="theme-color" content="#181415">
+  <link rel="preload" as="image" href="assets/hero.png" fetchpriority="high">
+  <link rel="preload" as="image" href="assets/catalog.png" fetchpriority="low">
   <link rel="stylesheet" href="styles.css">
   <script src="cities.js" defer></script>
   <script src="app.js" defer></script>
+  <noscript>
+    <style>
+      #basket, #menu, .stepper { display: none !important; }
+    </style>
+  </noscript>
 </head>
 <body class="home">
   <header id="header"></header>
+
   <main>
     <section class="opener" id="top">
-      <img src="assets/hero.png" width="1672" height="941" fetchpriority="high" alt="Бордовый траурный венок на тёмном фоне">
-      <div class="veil"></div>
+      <img src="assets/hero.png" width="1672" height="941"
+           fetchpriority="high" decoding="async"
+           alt="Бордовый траурный венок на тёмном фоне">
+      <div class="veil" aria-hidden="true"></div>
       <div class="lead wrap">
         <h1>Траурные <br>венки</h1>
         <p>Композиции из живых и искусственных цветов для церемонии прощания.</p>
-        <a class="btn" href="catalog.html">Выбрать венок <span aria-hidden="true">→</span></a>
+        <a class="btn" href="catalog.html">
+          Выбрать венок <span aria-hidden="true">→</span>
+        </a>
       </div>
     </section>
+
     <section class="wrap featured" aria-labelledby="featured-title">
       <div class="featured-heading">
         <h2 id="featured-title">Из нашей коллекции</h2>
         <a href="catalog.html">Перейти в каталог <span aria-hidden="true">→</span></a>
       </div>
+
       <div class="featured-grid">
         <article class="card">
-        <div class="card-media" role="img" aria-label="Траурный венок «Белые розы и хризантемы»" style="background-position: 0% 0%"></div>
-        <div class="card-body">
-          <h3>Белые розы и хризантемы</h3>
-          <div class="card-meta">
-            <span class="height">110 см</span>
-            <span>Живые цветы</span>
+          <div class="card-media" role="img"
+               aria-label="Траурный венок «Белые розы и лилии»"
+               style="background-position: 0% 0%"></div>
+          <div class="card-body">
+            <h3>
+              <button class="card-open" type="button" data-details="1">Белые розы и лилии</button>
+            </h3>
+            <div class="card-meta">
+              <span class="height">120 см</span>
+              <span>Живые цветы</span>
+            </div>
+            <p>Белые розы, лилии, хвоя и папоротник.</p>
+            <button class="btn" type="button" data-add="1">В корзину</button>
           </div>
-          <p>Белые цветы и тёмная зелень.</p>
-          <button class="btn" type="button" hidden data-add="1">В корзину</button>
-        </div>
-      </article>
+        </article>
+
         <article class="card">
-        <div class="card-media" role="img" aria-label="Траурный венок «Бордовый с кремовым»" style="background-position: 100% 100%"></div>
-        <div class="card-body">
-          <h3>Бордовый с кремовым</h3>
-          <div class="card-meta">
-            <span class="height">120 см</span>
-            <span>Искусственные цветы</span>
+          <div class="card-media" role="img"
+               aria-label="Траурный венок «Бордовый с кремовым»"
+               style="background-position: 100% 100%"></div>
+          <div class="card-body">
+            <h3>
+              <button class="card-open" type="button" data-details="6">Бордовый с кремовым</button>
+            </h3>
+            <div class="card-meta">
+              <span class="height">140 см</span>
+              <span>Искусственные цветы</span>
+            </div>
+            <p>Контрастная овальная композиция.</p>
+            <button class="btn" type="button" data-add="6">В корзину</button>
           </div>
-          <p>Контрастная овальная композиция.</p>
-          <button class="btn" type="button" hidden data-add="6">В корзину</button>
-        </div>
-      </article>
+        </article>
       </div>
+      <aside class="availability"><p>Уточните у продавца, есть ли нужный венок и размер в наличии.</p><button class="outline" type="button" data-contact>Связаться с продавцом</button></aside>
     </section>
-    <section class="chapter how" id="delivery">
+
+    <section class="chapter how" id="delivery" aria-labelledby="how-title">
       <div class="wrap how-grid">
-        <h2>Как выбрать венок на&nbsp;похороны</h2>
+        <h2 id="how-title">Как выбрать венок на&nbsp;похороны</h2>
+
         <div>
           <h3>Живые цветы</h3>
-          <p>Для светлой композиции подойдут белые розы и хризантемы. Если хочется более глубокого оттенка, посмотрите венок из бордовых гвоздик.</p>
+          <p>
+            Основа композиции — белые и красные розы, лилии, хвойные ветви,
+            папоротник и эвкалипт. Такие венки выглядят строго и естественно,
+            а зелень подчёркивает цветы и держит форму.
+          </p>
           <a href="catalog.html?material=fresh">Венки из живых цветов →</a>
         </div>
+
         <div>
           <h3>Искусственные цветы</h3>
-          <p>Такие венки дольше сохраняют форму на открытом воздухе. В каталоге есть два варианта высотой 100 и 120&nbsp;см.</p>
+          <p>
+            Такие венки дольше сохраняют форму на открытом воздухе.
+            В каталоге есть варианты высотой от 120 до 140&nbsp;см.
+          </p>
           <a href="catalog.html?material=artificial">Искусственные венки →</a>
         </div>
       </div>
     </section>
-    <section class="chapter notes" id="questions">
+
+
+
+    <section class="chapter notes" id="questions" aria-labelledby="questions-title">
       <div class="wrap">
-        <h2>Выбор и заказ венка</h2>
+        <h2 id="questions-title">Выбор и заказ венка</h2>
+
         <details>
           <summary>Можно ли купить венки на сайте?</summary>
-          <p>Добавьте венок в корзину, укажите город, адрес и телефон. Заявка поступит на согласование. Наличие, стоимость и время доставки нужно подтвердить отдельно.</p>
+          <p>
+            Добавьте венок в корзину, укажите город, телефон и пожелания.
+            Заявка поступит менеджеру на согласование. Наличие, стоимость
+            и время доставки продавец подтвердит удобным для вас способом.
+          </p>
         </details>
+
         <details>
           <summary>Как подобрать размер ритуального венка?</summary>
-          <p>Уточните, сколько места отведено для цветов в зале прощания и есть ли ограничения по высоте. Для сравнения в <a href="catalog.html">каталоге венков</a> указана высота каждой композиции.</p>
+          <p>
+            Уточните, сколько места отведено для цветов в зале прощания
+            и есть ли ограничения по высоте. Для сравнения в
+            <a href="catalog.html">каталоге венков</a> указана высота каждой композиции —
+            от 90 до 180&nbsp;см.
+          </p>
         </details>
+
         <details>
           <summary>Что написать на траурной ленте?</summary>
-          <p>Можно выбрать короткое прощание, например «Светлая память» или «Помним и любим», и добавить, от кого венок — «От семьи», «От друзей» или «От коллег».</p>
+          <p>
+            Можно выбрать короткое прощание, например «Светлая память»
+            или «Помним и любим», и добавить, от кого венок —
+            «От семьи», «От друзей» или «От коллег».
+          </p>
         </details>
+
         <details>
-          <summary>Что уточнить перед заказом венка с доставкой?</summary>
-          <p>Подготовьте точный адрес, название зала и время начала церемонии. Заранее согласуйте с продавцом время прибытия, стоимость доставки и контакт того, кто примет венок.</p>
+          <summary>Когда и как происходит оплата?</summary>
+          <p>
+            Оплата вносится только после согласования с продавцом.
+            Реквизиты присылаем в личном сообщении. Это нужно, чтобы убедиться,
+            что венок можно изготовить и доставить к нужному времени,
+            и не пришлось возвращать предоплату.
+          </p>
         </details>
       </div>
     </section>
   </main>
+
   <footer id="footer"></footer>
 </body>
 </html>
