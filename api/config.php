@@ -4,13 +4,18 @@ declare(strict_types=1);
 header('Content-Type: application/json; charset=utf-8');
 header('Cache-Control: no-store');
 header('X-Content-Type-Options: nosniff');
+header('X-Frame-Options: DENY');
 header('Referrer-Policy: no-referrer');
+header("Content-Security-Policy: default-src 'none'; frame-ancestors 'none'");
 
 // ======== НАСТРОЙКА ПОЧТЫ ========
-// Вставьте сюда НОВЫЙ пароль приложения Mail.ru (старый удалите в Mail.ru!)
+// Вставьте сюда НОВЫЙ пароль приложения Mail.ru
+// (Настройки Mail.ru → Почта → Пароль для внешнего приложения)
+// Старый обычный пароль НЕ подойдёт — только пароль приложения!
 const SMTP_USER = 'samoilin.e@mail.ru';
-const SMTP_PASSWORD = 'ВСТАВЬТЕ_НОВЫЙ_ПАРОЛЬ_ПРИЛОЖЕНИЯ';
+const SMTP_PASSWORD = 'Iokkdc6zQUK7UF2lvYV2';
 const MAIL_TO = 'samoilin.e@mail.ru';
+const MAIL_FROM_NAME = 'Венки Памяти';
 // =================================
 
 const DATA_DIR = __DIR__ . '/../data';
@@ -18,6 +23,7 @@ const ORDERS_FILE = DATA_DIR . '/orders.json';
 const MAX_BODY_BYTES = 16384;
 const RATE_LIMIT_WINDOW = 60;
 const RATE_LIMIT_MAX = 30;
+const CITY_ALLOWLIST_FALLBACK = true; // если cities.js недоступен — принимать любой город
 
 // Создаём папку data при первом запуске
 if (!is_dir(DATA_DIR)) {
@@ -46,7 +52,7 @@ function read_json(string $file): array {
   if (!is_file($file)) return [];
   $raw = file_get_contents($file);
   if ($raw === false || trim($raw) === '') return [];
-  $raw = preg_replace('/^\xEF\xBB\xBF/', '', $raw); // снимаем BOM
+  $raw = preg_replace('/^\xEF\xBB\xBF/', '', $raw);
   $data = json_decode($raw, true);
   return is_array($data) ? $data : [];
 }
@@ -79,8 +85,13 @@ function read_cities(): array {
   return $cache = array_values(array_unique($m[1] ?? []));
 }
 
+function client_ip(): string {
+  return $_SERVER['REMOTE_ADDR'] ?? '0.0.0.0';
+}
+
 function rate_limit_ok(): bool {
-  $file = DATA_DIR . '/.rate.json';
+  // Лимит по IP: один активный пользователь не блокирует остальных
+  $file = DATA_DIR . '/.rate-' . md5(client_ip()) . '.json';
   $now = time();
   $bucket = read_json($file);
   if (!$bucket || ($now - (int)($bucket['window'] ?? 0)) >= RATE_LIMIT_WINDOW) {
@@ -92,10 +103,24 @@ function rate_limit_ok(): bool {
   return true;
 }
 
+function storage_writable(): bool {
+  return is_dir(DATA_DIR) && is_writable(DATA_DIR);
+}
+
+function smtp_configured(): bool {
+  if (!defined('SMTP_PASSWORD')) return false;
+  $p = SMTP_PASSWORD;
+  if ($p === '' || str_contains($p, 'ВСТАВЬТЕ')) {
+    $env = getenv('VENKI_SMTP_PASSWORD');
+    return is_string($env) && $env !== '';
+  }
+  return true;
+}
+
 function validate_order(array $input): array {
   $id = strtolower(trim((string)($input['id'] ?? '')));
   if (!preg_match('/^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/', $id)) {
-    return ['error' => 'Не удалось определить номер заказа.'];
+    return ['error' => 'Не удалось определить номер заказа. Обновите страницу и попробуйте снова.'];
   }
   if (($input['consent'] ?? null) !== true) {
     return ['error' => 'Подтвердите согласие на обработку персональных данных.'];
@@ -105,13 +130,23 @@ function validate_order(array $input): array {
     return ['error' => 'Укажите имя длиной до 120 символов.'];
   }
   $phone = trim((string)($input['phone'] ?? ''));
-  if (!preg_match('/^\+?[\d\s()\-]+$/', $phone) || !preg_match('/^\d{10,15}$/', preg_replace('/\D/', '', $phone))) {
+  if (!preg_match('/^\+?[\d\s()\-.]+$/', $phone)
+      || !preg_match('/^\d{10,15}$/', preg_replace('/\D/', '', $phone))) {
     return ['error' => 'Укажите телефон с 10–15 цифрами.'];
   }
   $city = trim((string)($input['city'] ?? ''));
-  if (!in_array($city, read_cities(), true)) {
+  $cities = read_cities();
+  if ($cities && !in_array($city, $cities, true)) {
     return ['error' => 'Выберите город из списка.'];
   }
+  if (!$cities && CITY_ALLOWLIST_FALLBACK) {
+    if ($city === '' || mb_strlen($city) > 120) {
+      return ['error' => 'Укажите город доставки.'];
+    }
+  } elseif (!$cities) {
+    return ['error' => 'Список городов недоступен. Сообщите продавцу.'];
+  }
+
   $ribbon = trim((string)($input['ribbon'] ?? ''));
   if (mb_strlen($ribbon) > 180) return ['error' => 'Текст на ленте — до 180 символов.'];
   $note = trim((string)($input['note'] ?? ''));
@@ -141,7 +176,9 @@ function validate_order(array $input): array {
     $itemId = $item['id'] ?? null;
     $size = $item['size'] ?? null;
     $qty = $item['quantity'] ?? null;
-    if (!is_string($itemId) || !preg_match('/^[1-6]$/', $itemId) || !is_int($size) || $size < 90 || $size > 180 || $size % 10 !== 0 || isset($seen[$itemId . ':' . $size])) {
+    if (!is_string($itemId) || !preg_match('/^[1-6]$/', $itemId)
+        || !is_int($size) || $size < 90 || $size > 180 || $size % 10 !== 0
+        || isset($seen[$itemId . ':' . $size])) {
       return ['error' => 'Проверьте позиции и количество товаров в заказе.'];
     }
     if (!is_int($qty) || $qty < 1 || $qty > 99) {

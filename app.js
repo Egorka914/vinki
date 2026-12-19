@@ -1,5 +1,17 @@
 'use strict';
 
+function makeUuid() {
+  if (typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function') {
+    return crypto.randomUUID();
+  }
+  // Fallback для HTTP-хостинга (crypto.randomUUID недоступен вне secure context)
+  return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, (c) => {
+    const r = (Math.random() * 16) | 0;
+    const v = c === 'x' ? r : (r & 0x3) | 0x8;
+    return v.toString(16);
+  });
+}
+
 /* =========================================================
    Венки Памяти — клиентская логика (PHP-хостинг, без preview)
    ========================================================= */
@@ -409,9 +421,9 @@ if (orderCity) orderCity.value = savedCity;
 requestId = /^[a-f0-9-]{36}$/i.test(state.value.id) ? state.value.id : null;
 
 function saveCart() {
-  if (persistent && !onFile && !document.cookie.split('; ').includes('venkiChoice=yes')) {
-    persistent = false;
-  }
+ if (persistent && !onFile && !/venkiChoice=yes(?:;|$)/.test(document.cookie)) {
+  persistent = false;
+}
   updateControls();
   try {
     const storage = persistent ? localStorage : sessionStorage;
@@ -795,8 +807,8 @@ function drawCart() {
         changeQuantity(index, next, size);
         drawCart();
         const active = [...rows.querySelectorAll('button')].find(
-          (item) => item.ariaLabel === button.ariaLabel && !item.disabled
-        );
+  (item) => item.getAttribute('aria-label') === button.getAttribute('aria-label') && !item.disabled
+);
         (active || rows.querySelector('button:enabled') || find('#cartActions a'))?.focus({ preventScroll: true });
       };
       controls.append(button);
@@ -968,7 +980,7 @@ orderForm?.addEventListener('submit', async (event) => {
     return;
   }
 
-  requestId ||= (crypto.randomUUID ? crypto.randomUUID() : String(Date.now()));
+  requestId ||= makeUuid();
   data.id = requestId;
   saveCart();
 
@@ -997,13 +1009,27 @@ orderForm?.addEventListener('submit', async (event) => {
     orderForm.reset();
     if (orderCity && city) orderCity.value = city.value;
     if (feedback) {
-      feedback.textContent =
-        'Заказ № ' + data.id.slice(0, 8) +
-        (answer.mailed
-          ? ' отправлен продавцу. Способ связи — ' + data.contactMethod + '.'
-          : ' сохранён, но письмо не подтверждено. Свяжитесь с продавцом и назовите номер.') +
-        ' Оплата — после согласования.';
-    }
+  const mailed = answer.mailed;
+  const statusText =
+    mailed === true
+      ? ' отправлен продавцу. Способ связи — ' + data.contactMethod + '.'
+      : mailed === null
+        ? ' принят. Письмо продавцу отправляется, это займёт несколько секунд.'
+        : ' сохранён, но письмо не подтверждено. Свяжитесь с продавцом и назовите номер.';
+  feedback.textContent = 'Заказ № ' + data.id.slice(0, 8) + statusText +
+    ' Оплата — после согласования.';
+
+  // Всегда даём ссылку для дублирования
+  const followup = document.createElement('a');
+  followup.textContent = ' Продублировать на почту';
+  followup.href = 'mailto:samoilin.e@mail.ru?subject=' +
+    encodeURIComponent('Заказ № ' + data.id.slice(0, 8)) +
+    '&body=' + encodeURIComponent(
+      'Мой заказ № ' + data.id.slice(0, 8) + '.\n' +
+      'Если письмо не дошло — прошу подтвердить получение.'
+    );
+  feedback.append(' ', followup);
+}
     if (!answer.mailed && feedback) {
       const followup = document.createElement('a');
       followup.textContent = 'Написать продавцу';

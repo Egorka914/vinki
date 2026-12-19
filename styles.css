@@ -944,3 +944,29 @@ button:disabled { opacity: .55; cursor: default; }
   .btn, .outline, .card, .stepper { border: 1px solid ButtonText; }
   .btn { forced-color-adjust: none; background: ButtonFace; color: ButtonText; }
 }
+/* Мобильная модалка товара — одна колонка */
+@media (max-width: 600px) {
+  .product-modal-grid { grid-template-columns: 1fr; }
+  #productModal { padding: 18px; }
+  .product-modal-actions .stepper { width: 100%; }
+  .product-modal-actions .btn { width: 100%; }
+}
+
+/* Контрастность placeholder */
+::placeholder { color: #b9a9a4; opacity: 1; }
+
+/* Модалка контактов на узких экранах */
+@media (max-width: 520px) {
+  .contacts-list { grid-template-columns: 1fr; }
+  dialog { padding: 18px; }
+}
+
+/* Фокус-подсветка счётчика при добавлении товара */
+#amount.pulse {
+  animation: amountPulse .6s var(--ease);
+}
+@keyframes amountPulse {
+  0%   { transform: scale(1); }
+  40%  { transform: scale(1.35); background: #fff3dc; }
+  100% { transform: scale(1); }
+}

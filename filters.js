@@ -16,7 +16,7 @@
   let debounceTimer = null;
 
   const normalize = (value) =>
-    String(value).toLocaleLowerCase('ru').replaceAll('ё', 'е').trim();
+  String(value).toLocaleLowerCase('ru').replace(/ё/g, 'е').trim();
 
   function readFromUrl() {
     const params = new URLSearchParams(location.search);
